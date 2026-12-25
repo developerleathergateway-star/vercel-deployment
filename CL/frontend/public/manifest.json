@@ -1,0 +1,15 @@
+{
+    "short_name": "Leather Gateway",
+    "name": "Leather Gateway - Leather Buying House",
+    "icons": [
+        {
+            "src": "images/logo.webp",
+            "sizes": "192x192 512x512",
+            "type": "image/webp"
+        }
+    ],
+    "start_url": ".",
+    "display": "standalone",
+    "theme_color": "#205b57",
+    "background_color": "#ffffff"
+}

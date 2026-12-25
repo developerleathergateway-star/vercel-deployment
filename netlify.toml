@@ -1,0 +1,43 @@
+# Netlify configuration for Leather Gateway
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Build the React frontend (CRA) into CL/frontend/build
+  command = "npm run build-frontend"
+  # Directory that contains the deployable static site
+  publish = "CL/frontend/build"
+  # Directory containing Netlify serverless functions
+  functions = "netlify/functions"
+
+[build.environment]
+  # Pin Node version for reproducible builds
+  NODE_VERSION = "18"
+  # Frontend uses relative API path (empty string) so requests go to the
+  # same origin and are proxied to the serverless function via redirects below.
+  REACT_APP_API_URL = ""
+
+# ---------------------------------------------------------------------------
+# Redirects / rewrites
+# Order matters: the first matching rule wins.
+# ---------------------------------------------------------------------------
+
+# 1) Proxy all /api/* requests to the Netlify serverless function.
+#    Status 200 = rewrite (URL stays the same in the browser).
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+
+# 2) Proxy uploaded media to the serverless function (backward compatibility
+#    with legacy /uploads/* image paths stored in the database).
+[[redirects]]
+  from = "/uploads/*"
+  to = "/.netlify/functions/api/uploads/:splat"
+  status = 200
+
+# 3) SPA fallback — any non-file route serves index.html so React Router
+#    can handle client-side routing. Status 200 = rewrite.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,23 @@
+node_modules
+.git
+*.md
+README.md
+CL/backend/node_modules
+CL/backend/data
+CL/backend/seed.js
+CL/backend/setup-db.js
+CL/backend/migrate-assets.js
+CL/backend/output.txt
+CL/backend/uploads
+CL/frontend/node_modules
+CL/frontend/build
+
+# Local env files (secrets are set in the Vercel dashboard)
+.env
+.env.*
+CL/backend/.env
+
+# Netlify-only files
+netlify
+netlify.toml
+.netlifyignore

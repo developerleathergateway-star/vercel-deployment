@@ -1,0 +1,44 @@
+# Dependencies
+node_modules
+CL/frontend/node_modules
+CL/backend/node_modules
+
+# Git
+.git
+.gitignore
+
+# Build output (Netlify builds fresh)
+CL/frontend/build
+
+# Local environment files (secrets must be set in Netlify dashboard)
+.env
+.env.local
+.env.development
+CL/backend/.env
+CL/frontend/.env.development
+CL/frontend/.env.production
+
+# Dev-only scripts and tooling
+CL/backend/seed.js
+CL/backend/setup-db.js
+CL/backend/migrate-assets.js
+CL/backend/data
+
+# Logs and misc
+*.log
+.DS_Store
+Thumbs.db
+CL/output.txt
+CL/backend/output.txt
+
+# Vercel-specific files (not needed on Netlify)
+.vercelignore
+api/index.js
+
+# PowerShell helper scripts (local credential tooling)
+clear-cred.ps1
+clear-cred2.ps1
+clear-cred3.ps1
+diag.ps1
+list-creds.ps1
+reject-cred.ps1
