@@ -1,31 +1,46 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm install",
-  "buildCommand": "npm run vercel-build",
-  "outputDirectory": "CL/frontend/build",
-  "functions": {
-    "api/index.js": {
-      "memory": 1024,
-      "maxDuration": 30
+  "services": {
+    "backend": {
+      "root": "CL/backend",
+      "framework": "express",
+      "entrypoint": "server.js",
+      "functions": {
+        "**/*.js": {
+          "memory": 1024,
+          "maxDuration": 30
+        }
+      }
+    },
+    "frontend": {
+      "root": "CL/frontend",
+      "framework": "create-react-app"
     }
   },
   "rewrites": [
     {
       "source": "/api",
-      "destination": "/api"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
       "source": "/api/(.*)",
-      "destination": "/api"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
       "source": "/uploads/(.*)",
-      "destination": "/api"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
-      "source": "/((?!api(?:/|$)|uploads(?:/|$)).*)",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
     }
   ]
 }
